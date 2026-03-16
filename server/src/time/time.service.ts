@@ -93,4 +93,17 @@ export class TimeService {
             orderBy: { startTime: 'desc' },
         });
     }
+
+    /**
+     * Retrieves the currently active timer for the user, if any.
+     */
+    async getActiveTimer(userId: string) {
+        return this.prisma.timeEntry.findFirst({
+            where: {
+                task: { userId },
+                endTime: null,
+            },
+            include: { task: true },
+        });
+    }
 }

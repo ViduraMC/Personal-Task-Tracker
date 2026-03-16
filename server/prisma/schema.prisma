@@ -49,5 +49,5 @@ model TimeEntry {
   endTime   DateTime?
   duration  Int?      // Duration in seconds
 
-  task      Task      @relation(fields: [taskId], references: [id])
+  task      Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
 }

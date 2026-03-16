@@ -40,4 +40,12 @@ export class TimeController {
     getTaskTimeEntries(@Request() req, @Param('taskId') taskId: string) {
         return this.timeService.getTaskTimeEntries(req.user.userId, taskId);
     }
+
+    /**
+     * Retrieves the currently running timer for the user.
+     */
+    @Get('active')
+    getActiveTimer(@Request() req) {
+        return this.timeService.getActiveTimer(req.user.userId);
+    }
 }

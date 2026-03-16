@@ -45,7 +45,24 @@ export default function Tracker() {
 
     // Initial load
     useEffect(() => {
-        if (token) fetchTasks();
+        const fetchActiveTimer = async () => {
+            try {
+                const response = await axios.get('http://localhost:3000/time/active', {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                if (response.data) {
+                    setActiveEntry(response.data);
+                    setSelectedTaskId(response.data.taskId);
+                }
+            } catch (error) {
+                console.error('Failed to fetch active timer', error);
+            }
+        };
+
+        if (token) {
+            fetchTasks();
+            fetchActiveTimer();
+        }
     }, [token]);
 
     // Timer logic
